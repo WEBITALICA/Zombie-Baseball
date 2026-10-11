@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zombie Baseball</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Logo / Marca (New Fox Games) -->
+  <header id="logo">
+    <!-- TODO Etapa 1: inserir logo da New Fox Games --> 
+     <img src="assets/img/logo_equipe.png" alt="New Fox Games">
+     
+  </header>
+
+  <!-- Área do Jogo -->
+  <main id="game-container">
+    <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <span id="score">Pontuação: 0</span>
+      <span id="highscore">Recorde: 0</span>
+      <span id="strikes">Strikes: 0</span>
+      <span id="speed">Velocidade: 1x</span>
+    </div>
+
+    <!-- Botão Reiniciar -->
+    <button id="restartBtn">Reiniciar (R)</button>
+
+    <!-- Tela de Game Over -->
+    <div id="gameOverScreen" class="overlay-screen hidden">
+      <h2>Game Over</h2>
+      <p id="finalScore"></p>
+      <button id="restartFromGameOver">Jogar Novamente</button>
+    </div>
+
+    <!-- Tela de Pausa -->
+    <div id="pauseScreen" class="overlay-screen hidden">
+      <h2>Pausado</h2>
+      <p>Pressione ESC para continuar</p>
+    </div>
+  </main>
+
+  <!-- Scripts: ordem importa (game.js por último, pois orquestra os outros) -->
+  <script src="js/sound.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ball.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/zombie.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

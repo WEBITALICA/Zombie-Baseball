@@ -1,0 +1,75 @@
+/* ==========================================================
+   Zombie Baseball — style.css
+   Etapa 2: Layout com CSS
+   ========================================================== */
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000; /* preto, dentro da paleta do projeto */
+  color: #ccc;
+  font-family: monospace; /* trocar depois pela fonte pixel definida na Etapa de UI */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#logo img {
+    /* TODO: estilizar logo da New Fox Games */
+    width: 120px; 
+    height: auto; 
+    image-rendering: pixelated;
+  
+   
+   
+
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+}
+
+#gameCanvas {
+  display: block;
+  background-color: #111;
+  image-rendering: pixelated; /* mantém o pixel art nítido ao escalar */
+}
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px;
+  font-size: 14px;
+}
+
+#restartBtn {
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.overlay-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .hidden precisa vir DEPOIS de .overlay-screen neste arquivo.
+   Mesma especificidade (classe vs classe) -> quem vem por último
+   no arquivo vence quando o elemento tem as duas classes ao mesmo tempo. */
+.hidden {
+  display: none;
+}

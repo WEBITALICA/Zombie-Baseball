@@ -1,0 +1,6 @@
+Coloque aqui os PNGs finais exportados do Aseprite:
+- player.png (sprite sheet: Idle, Swing1, Swing2, SwingFinal)
+- zombie.png (sprite sheet: Idle, Preparando, Arremesso)
+- ball.png
+- bat.png (se exportado separado do player)
+- background.png (cenário 96x96 ou equivalente)

@@ -1,0 +1,126 @@
+// ==========================================================
+// Zombie Baseball — game.js
+// Responsável por: controlar toda a partida (o "maestro")
+// Vai conter: game loop, estados (jogando/pausado/game over),
+// e a orquestração de Player, Zombie, Ball, UI, Score e Sound.
+// ==========================================================
+
+// TODO Etapa 5+: inicializar canvas, contexto 2D e o loop principal
+// const canvas = document.getElementById('gameCanvas');
+// const ctx = canvas.getContext('2d');
+
+
+
+// Pega o elemento <canvas> do HTML e seu contexto de desenho 2D
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled =false;
+// Cria o jogador numa posição inicial (vamos ajustar depois visualmente)
+const player = new Player(350, 380);
+const zombie= new Zombie(370,120); 
+
+const ball = new Ball();
+
+// Quando o zumbi soltar a bola, lança ela a partir da posição dele//
+  // Quando o zumbi soltar a bola, lança ela a partir da posição dele
+zombie.onThrow = function() {
+  ball.throw(zombie.x + 16, zombie.y + 50);
+};
+ 
+// Loop principal do jogo: roda ~60x por segundo, agendado pelo navegador
+// Guarda o timestamp do frame anterior, pra calcular quanto tempo passou
+let lastTime = 0;
+
+
+
+// Loop principal do jogo: roda ~60x por segundo, agendado pelo navegador.
+// "timestamp" é passado automaticamente pelo requestAnimationFrame — é o
+// tempo (em milissegundos) desde que a página carregou.
+function gameLoop(timestamp) {
+  // Quanto tempo passou desde o frame anterior (em ms)
+  const deltaTime = timestamp - lastTime;
+  lastTime = timestamp; 
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+   
+ // Desenha uma camada de cenário SEM distorcer: calcula um único fator de
+// escala (baseado na altura desejada) e aplica esse mesmo fator na
+// largura também. Isso mantém a proporção original da imagem.
+// Sobra de espaço na largura é centralizada.
+function drawBackgroundLayer(img, destY, destHeight) {
+  if (!img.complete || img.naturalWidth === 0) return;
+
+  const scale = destHeight / img.naturalHeight;
+  const destWidth = img.naturalWidth * scale;
+  const destX = (canvas.width - destWidth) / 2; // centraliza horizontalmente
+
+  ctx.drawImage(img, destX, destY, destWidth, destHeight);
+} 
+drawBackgroundLayerTiled(backgroundStands, 0, 220);
+drawBackgroundLayer(backgroundField, 220, canvas.height - 220);
+drawMound();
+
+
+// Desenha o monte do zumbi, centralizado horizontalmente em relação a ele,
+// e posicionado na altura dos pés dele.
+function drawMound() {
+  if (!mound.complete || mound.naturalWidth === 0) return;
+
+  const scale = 4;
+  const destWidth = mound.naturalWidth * scale;
+  const destHeight = mound.naturalHeight * scale;
+
+  const destX = zombie.x + (zombie.frameWidth * zombie.scale - destWidth) / 2;
+  const destY = zombie.y + (zombie.frameHeight * zombie.scale) - destHeight * 0.3;
+
+  ctx.drawImage(mound, destX, destY, destWidth, destHeight);
+}
+
+ 
+
+// Desenha uma imagem repetida horizontalmente até cobrir o canvas inteiro,
+// sem distorcer (mesmo princípio de escala uniforme da função acima).
+function drawBackgroundLayerTiled(img, destY, destHeight) {
+  if (!img.complete || img.naturalWidth === 0) return;
+
+  const scale = destHeight / img.naturalHeight;
+  const destWidth = img.naturalWidth * scale;
+
+  // Quantas cópias cabem (arredondando pra cima + 1, garante cobertura total nas bordas)
+  const copies = Math.ceil(canvas.width / destWidth) + 1;
+  const totalWidth = copies * destWidth;
+  const startX = (canvas.width - totalWidth) / 2; // centraliza o conjunto de cópias
+
+  for (let i = 0; i < copies; i++) {
+    ctx.drawImage(img, startX + i * destWidth, destY, destWidth, destHeight);
+  }
+}
+
+  // Atualiza o estado de animação de cada personagem...
+  zombie.update(deltaTime);
+  player.update(deltaTime);
+  ball.update(deltaTime, canvas.height);
+  // ...e então desenha (zumbi mais ao fundo, jogador mais à frente)
+  zombie.draw(ctx);
+  player.draw(ctx);
+   ball.draw(ctx);
+  // Agenda a PRÓXIMA execução deste mesmo loop (ciclo contínuo)
+  requestAnimationFrame(gameLoop);
+} 
+
+ // Cenário dividido em 2 camadas: arquibancada (topo) e campo (parte de baixo)
+const backgroundStands = new Image();
+backgroundStands.src = 'assets/sprites/background_stands.png';
+
+const backgroundField = new Image();
+backgroundField.src = 'assets/sprites/background_taleset.png'; 
+
+ // Monte do arremessador: "chão" visual específico para o zumbi
+const mound = new Image();
+mound.src = 'assets/sprites/mound TT.png'; 
+
+
+
+// Primeira chamada: dá a largada no loop.
+// Repare: chamamos via requestAnimationFrame (não gameLoop() direto),
+// assim o navegador já entrega um "timestamp" válido logo de cara.
+requestAnimationFrame(gameLoop);
