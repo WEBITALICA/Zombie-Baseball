@@ -20,7 +20,13 @@ const player = new Player(350, 380);
 const zombie= new Zombie(370,120); 
 
 const ball = new Ball();
-
+// Teclado: o navegador chama esta função a cada tecla apertada
+window.addEventListener('keydown', function(event) {
+  if (event.code === 'Space') {
+    event.preventDefault(); // impede a página de rolar / apertar o botão focado
+    player.swing();
+  }
+});
 // Quando o zumbi soltar a bola, lança ela a partir da posição dele//
   // Quando o zumbi soltar a bola, lança ela a partir da posição dele
 zombie.onThrow = function() {

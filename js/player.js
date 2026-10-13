@@ -35,7 +35,15 @@ class Player {
        //Controle de tempo de animação: troca de frame a cada X milissegundos,// 
        // independente da taxa de atualização do monitor da pessoa.// 
 
-      this.frameDuration= 150; //ms pro frame
+      // Quanto tempo (ms) cada frame dura, por animação.
+// O idle é calmo; os swings são rápidos pra dar sensação de golpe.
+this.frameDurations = { idle: 150, swing1: 120, swing2: 150, swingFinal: 200 };
+
+// Qual animação vem depois de qual
+this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swingFinal: 'idle' };
+
+// Quais animações repetem em loop (só o idle) e quais tocam uma vez
+this.loops = { idle: true, swing1: false, swing2: false, swingFinal: false };
       this.frameTimer= 0; // acumulador de tempo desde a última troca
 
     // Objeto que vai guardar as imagens já carregadas, indexadas por nome.
@@ -66,12 +74,36 @@ class Player {
 update(deltaTime) {
   this.frameTimer += deltaTime;
 
-  if (this.frameTimer >= this.frameDuration) {
-    this.frameTimer = 0; // zera o acumulador
+  const duration = this.frameDurations[this.currentAnimation];
+
+  if (this.frameTimer >= duration) {
+    this.frameTimer = 0;
     const totalFrames = this.frameCounts[this.currentAnimation];
-    // % (módulo) faz o contador voltar a 0 depois do último frame -> efeito de loop
-    this.currentFrame = (this.currentFrame + 1) % totalFrames;
+
+    if (this.currentFrame < totalFrames - 1) {
+      // Ainda há frames nessa animação: avança
+      this.currentFrame++;
+    } else if (this.loops[this.currentAnimation]) {
+      // Último frame de uma animação em loop: volta ao início
+      this.currentFrame = 0;
+    } else {
+      // Último frame de uma animação única: passa pra próxima fase
+      this.changeAnimation(this.nextAnimation[this.currentAnimation]);
+    }
   }
+} 
+  // Troca de fase e zera os contadores, pra a nova começar do início
+changeAnimation(name) {
+  this.currentAnimation = name;
+  this.currentFrame = 0;
+  this.frameTimer = 0;
+}
+
+// Inicia a tacada. Só funciona se o jogador estiver parado (idle),
+// o que ignora Espaço apertado no meio de um swing.
+swing() {
+  if (this.currentAnimation !== 'idle') return;
+  this.changeAnimation('swing1');
 }
 
   // Desenha o frame atual do jogador no canvas
