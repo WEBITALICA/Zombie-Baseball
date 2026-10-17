@@ -25,8 +25,12 @@ window.addEventListener('keydown', function(event) {
   if (event.code === 'Space') {
     event.preventDefault(); // impede a página de rolar / apertar o botão focado
     player.swing();
-  }
-});
+  } 
+   if (event.code === 'KeyH') {
+     showHitboxes = !showHitboxes;
+   }
+  });
+
 // Quando o zumbi soltar a bola, lança ela a partir da posição dele//
   // Quando o zumbi soltar a bola, lança ela a partir da posição dele
 zombie.onThrow = function() {
@@ -36,6 +40,18 @@ zombie.onThrow = function() {
 // Loop principal do jogo: roda ~60x por segundo, agendado pelo navegador
 // Guarda o timestamp do frame anterior, pra calcular quanto tempo passou
 let lastTime = 0;
+ 
+
+
+// Modo depuração: desenha as caixas de colisão. Liga/desliga com a tecla H.
+let showHitboxes = false;
+
+function drawHitbox(box, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(box.x, box.y, box.width, box.height);
+}
+
 
 
 
@@ -63,7 +79,9 @@ function drawBackgroundLayer(img, destY, destHeight) {
 } 
 drawBackgroundLayerTiled(backgroundStands, 0, 220);
 drawBackgroundLayer(backgroundField, 220, canvas.height - 220);
-drawMound();
+drawMound(); 
+
+
 
 
 // Desenha o monte do zumbi, centralizado horizontalmente em relação a ele,
@@ -81,7 +99,7 @@ function drawMound() {
   ctx.drawImage(mound, destX, destY, destWidth, destHeight);
 }
 
- 
+
 
 // Desenha uma imagem repetida horizontalmente até cobrir o canvas inteiro,
 // sem distorcer (mesmo princípio de escala uniforme da função acima).
@@ -99,7 +117,8 @@ function drawBackgroundLayerTiled(img, destY, destHeight) {
   for (let i = 0; i < copies; i++) {
     ctx.drawImage(img, startX + i * destWidth, destY, destWidth, destHeight);
   }
-}
+} 
+
 
   // Atualiza o estado de animação de cada personagem...
   zombie.update(deltaTime);
@@ -108,7 +127,20 @@ function drawBackgroundLayerTiled(img, destY, destHeight) {
   // ...e então desenha (zumbi mais ao fundo, jogador mais à frente)
   zombie.draw(ctx);
   player.draw(ctx);
-   ball.draw(ctx);
+   ball.draw(ctx); 
+
+  // Modo depuração: caixas de colisão por cima de tudo
+if (showHitboxes) {
+  // lime enquanto o taco está ativo (swing2), cyan no resto do tempo
+  drawHitbox(player.getBatHitbox(), player.isHitting() ? 'lime' : 'cyan');
+
+  // Só desenha a caixa da bola enquanto ela voa, senão aparece um
+  // quadrado parado no canto da tela (a bola espera em x=0, y=0)
+  if (ball.state === 'moving') {
+    drawHitbox(ball.getHitbox(), 'yellow');
+  }
+}
+
   // Agenda a PRÓXIMA execução deste mesmo loop (ciclo contínuo)
   requestAnimationFrame(gameLoop);
 } 

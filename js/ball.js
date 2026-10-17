@@ -18,7 +18,7 @@ class Ball {
     // A bola tem 8x8 (diferente dos personagens, que são 16x16)
     this.frameWidth = 8;
     this.frameHeight = 8;
-    this.scale = 4;
+    this.scale = 2;
 
     // Velocidade em pixels por SEGUNDO (não por frame)
     this.speed = 250;
@@ -46,12 +46,26 @@ class Ball {
         this.state = 'out';
       }
     }
-  }
+  } 
+
+  // Retângulo de colisão da bola, em coordenadas do canvas
+getHitbox() {
+  return {
+    x: this.x,
+    y: this.y,
+    width: this.frameWidth * this.scale,
+    height: this.frameHeight * this.scale
+  };
+}
 
   draw(ctx) {
     // Só desenha enquanto está voando
     if (this.state !== 'moving') return;
-    if (!this.image.complete || this.image.naturalWidth === 0) return;
+    if (!this.image.complete || this.image.naturalWidth === 0) return; 
+  
+
+
+    
 
     // drawImage de 5 argumentos: imagem inteira, sem recorte de frame
     ctx.drawImage(
@@ -61,6 +75,9 @@ class Ball {
       this.frameHeight * this.scale
     );
   }
-}
+} 
+
+
+
 // TODO Etapa 6: movimentar a bola
 // TODO Etapa 8: detectar colisão com o taco do jogador

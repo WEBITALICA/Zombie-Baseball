@@ -67,5 +67,6 @@ Zombie-Baseball/
 - [ ] Efeitos
 - [ ] Polimento final
 - [x] animações sendo executadas com bugs 
+- [ ]  trabalhando nas colisões técnicas
 - [ ] teste unitário de código final
 - [ ] análise de desenvolvimento e testes finais 

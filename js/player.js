@@ -43,7 +43,10 @@ this.frameDurations = { idle: 150, swing1: 120, swing2: 150, swingFinal: 200 };
 this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swingFinal: 'idle' };
 
 // Quais animações repetem em loop (só o idle) e quais tocam uma vez
-this.loops = { idle: true, swing1: false, swing2: false, swingFinal: false };
+this.loops = { idle: true, swing1: false, swing2: false, swingFinal: false }; 
+// Zona onde o taco acerta a bola, relativa ao canto do sprite do jogador.
+// Valores de ajuste fino: mexa aqui até a caixa ficar onde você quer.
+this.batBox = { offsetX: -8, offsetY: -8, width: 80, height: 48 };
       this.frameTimer= 0; // acumulador de tempo desde a última troca
 
     // Objeto que vai guardar as imagens já carregadas, indexadas por nome.
@@ -104,6 +107,21 @@ changeAnimation(name) {
 swing() {
   if (this.currentAnimation !== 'idle') return;
   this.changeAnimation('swing1');
+} 
+
+ // O taco só "vale" enquanto o golpe está na fase swing2
+isHitting() {
+  return this.currentAnimation === 'swing2';
+}
+
+// Retângulo de colisão do taco, em coordenadas do canvas
+getBatHitbox() {
+  return {
+    x: this.x + this.batBox.offsetX,
+    y: this.y + this.batBox.offsetY,
+    width: this.batBox.width,
+    height: this.batBox.height
+  };
 }
 
   // Desenha o frame atual do jogador no canvas
