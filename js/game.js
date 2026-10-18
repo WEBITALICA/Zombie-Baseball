@@ -33,10 +33,16 @@ window.addEventListener('keydown', function(event) {
 
 // Quando o zumbi soltar a bola, lança ela a partir da posição dele//
   // Quando o zumbi soltar a bola, lança ela a partir da posição dele
+
 zombie.onThrow = function() {
   ball.throw(zombie.x + 16, zombie.y + 50);
 };
- 
+ // Quando a bola passa direto, conta um strike
+ball.onMiss = function() {
+  strikes++;
+  updateHud();
+};
+
 // Loop principal do jogo: roda ~60x por segundo, agendado pelo navegador
 // Guarda o timestamp do frame anterior, pra calcular quanto tempo passou
 let lastTime = 0;
@@ -52,7 +58,23 @@ function drawHitbox(box, color) {
   ctx.strokeRect(box.x, box.y, box.width, box.height);
 }
 
+// Placar
+let score = 0;
+let strikes = 0;
 
+// Escreve os números atuais nos elementos do HUD (os spans do index.html)
+function updateHud() {
+  document.getElementById('score').textContent = 'Pontuação: ' + score;
+  document.getElementById('strikes').textContent = 'Strikes: ' + strikes;
+}
+
+// Teste AABB: true se os dois retângulos se sobrepõem
+function overlaps(a, b) {
+  return a.x < b.x + b.width &&
+         a.x + a.width > b.x &&
+         a.y < b.y + b.height &&
+         a.y + a.height > b.y;
+}
 
 
 // Loop principal do jogo: roda ~60x por segundo, agendado pelo navegador.
@@ -70,6 +92,7 @@ function gameLoop(timestamp) {
 // Sobra de espaço na largura é centralizada.
 function drawBackgroundLayer(img, destY, destHeight) {
   if (!img.complete || img.naturalWidth === 0) return;
+
 
   const scale = destHeight / img.naturalHeight;
   const destWidth = img.naturalWidth * scale;
@@ -123,7 +146,15 @@ function drawBackgroundLayerTiled(img, destY, destHeight) {
   // Atualiza o estado de animação de cada personagem...
   zombie.update(deltaTime);
   player.update(deltaTime);
-  ball.update(deltaTime, canvas.height);
+  ball.update(deltaTime, canvas.height); 
+   
+  // Colisão: taco ativo + bola voando + caixas se tocando = rebatida
+if (player.isHitting() && ball.state === 'moving' &&
+    overlaps(player.getBatHitbox(), ball.getHitbox())) {
+  ball.hit();
+  score += 50;
+  updateHud();
+}
   // ...e então desenha (zumbi mais ao fundo, jogador mais à frente)
   zombie.draw(ctx);
   player.draw(ctx);

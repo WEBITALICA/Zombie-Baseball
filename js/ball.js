@@ -26,27 +26,45 @@ class Ball {
     // Fase atual da bola
     this.state = 'waiting';
 
+   // Velocidade em cada eixo (pixels por segundo)
+this.vx = 0;
+this.vy = 0;
+
+// Callback: quem criou a bola registra aqui o que fazer quando ela é errada
+this.onMiss = null;
+
+
     this.image = new Image();
     this.image.src = 'assets/sprites/ball.png';
   }
 
-  // Lança a bola a partir de uma posição (quem chama decide de onde)
   throw(startX, startY) {
-    this.x = startX;
-    this.y = startY;
-    this.state = 'moving';
+  this.x = startX;
+  this.y = startY;
+  this.vx = 0;
+  this.vy = this.speed; // cai reto, pra baixo
+  this.state = 'moving';
+}
+
+  update(deltaTime, limitY) {
+  // Só se move enquanto está voando ou foi rebatida
+  if (this.state !== 'moving' && this.state !== 'hit') return;
+
+  const seconds = deltaTime / 1000;
+  this.x += this.vx * seconds;
+  this.y += this.vy * seconds;
+
+  // Passou pelo jogador sem ser rebatida: errou
+  if (this.state === 'moving' && this.y > limitY) {
+    this.state = 'out';
+    if (this.onMiss) this.onMiss();
   }
 
-  // limitY é o limite da tela: passou dele, a bola saiu
-  update(deltaTime, limitY) {
-    if (this.state === 'moving') {
-      this.y += this.speed * (deltaTime / 1000);
-
-      if (this.y > limitY) {
-        this.state = 'out';
-      }
-    }
-  } 
+  // Rebatida que saiu da tela por cima: acabou
+  if (this.state === 'hit' && this.y < -this.frameHeight * this.scale) {
+    this.state = 'out';
+  }
+}
 
   // Retângulo de colisão da bola, em coordenadas do canvas
 getHitbox() {
@@ -56,11 +74,19 @@ getHitbox() {
     width: this.frameWidth * this.scale,
     height: this.frameHeight * this.scale
   };
+} 
+
+ // Rebatida: a bola volta pra cima, indo um pouco pra esquerda ou direita
+hit() {
+  if (this.state !== 'moving') return; // guarda: só rebate uma vez
+  this.state = 'hit';
+  this.vx = (Math.random() * 2 - 1) * 150;
+  this.vy = -this.speed * 1.6;
 }
 
   draw(ctx) {
     // Só desenha enquanto está voando
-    if (this.state !== 'moving') return;
+    if (this.state !=='moving'&& this.state !=='hit') return;
     if (!this.image.complete || this.image.naturalWidth === 0) return; 
   
 
