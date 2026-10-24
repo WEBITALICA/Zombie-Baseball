@@ -53,20 +53,26 @@ Zombie-Baseball/
 - [x] Sprites do jogador e zumbi no jogo (carregando, desenhando, animando)
 - [x] **Arte pendente**: sprite de grama/monte extra para o zumbi ter "chão" (hoje ele flutua na faixa vazia entre arquibancada e campo)
 - [x]   **Ajuste de cenário**: tiling da arquibancada nas laterais sem costura visível
-- [ ] **Ajuste de posição**: mover o jogador mais para trás no campo (área marrom escura), aguardando referência visual 
-- [ ] zumbi trazer mais para frente pois está dentro da arquibancada 
-- [ ] Movimento do zumbi (animação já existe; falta lógica de acionamento/gatilho) 
+- [x] **Ajuste de posição**: mover o jogador mais para trás no campo (área marrom escura), aguardando referência visual 
+- [x] zumbi trazer mais para frente pois está dentro da arquibancada 
+- [x] Movimento do zumbi (animação já existe; falta lógica de acionamento/gatilho) 
 - [ ] **Arte pendente**: gramado para substituir o fundo preto do canvas (depois da mecânica funcionando)
-- [ ] Movimento da bola
-- [ ] Sprite da bola
-- [ ] Tacada
-- [ ] Colisão
+- [x] Movimento da bola
+- [x] Sprite da bola
+- [x] Tacada
+- [x] Colisão
 - [ ] Pontuação
 - [ ] Game Over
 - [ ] Sons
 - [ ] Efeitos
 - [ ] Polimento final
 - [x] animações sendo executadas com bugs 
-- [ ]  trabalhando nas colisões técnicas
+- [x]    bugs colisões técnicas 
+- [ ] Game Over em strikes,com a tela de game over do html  
+- [ ] Teclas R (reiniciar) e ESC (pausar)   
+- [ ] classificação do acerto (perfeito,normal,home run) 
+- [ ] dificuldade crescente(bola mais rápida a cada rodada) 
+- [ ] Recorde,sons,efeitos,polimento   
+- [ ] Limpeza;mover as funções de cenário pra fora do gameLoop
 - [ ] teste unitário de código final
 - [ ] análise de desenvolvimento e testes finais 

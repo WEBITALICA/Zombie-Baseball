@@ -24,7 +24,9 @@ const ball = new Ball();
 window.addEventListener('keydown', function(event) {
   if (event.code === 'Space') {
     event.preventDefault(); // impede a página de rolar / apertar o botão focado
-    player.swing();
+    if (gameState === 'playing') {
+      player.swing(); // com o jogo parado, o Espaço não faz nada
+    }
   } 
    if (event.code === 'KeyH') {
      showHitboxes = !showHitboxes;
@@ -40,8 +42,17 @@ zombie.onThrow = function() {
  // Quando a bola passa direto, conta um strike
 ball.onMiss = function() {
   strikes++;
-  updateHud();
+  updateHud(); 
+
+   if (strikes >= MAX_STRIKES) { 
+        gameOver();
+       }
 };
+
+       
+
+   
+
 
 // Loop principal do jogo: roda ~60x por segundo, agendado pelo navegador
 // Guarda o timestamp do frame anterior, pra calcular quanto tempo passou
@@ -61,7 +72,15 @@ function drawHitbox(box, color) {
 // Placar
 let score = 0;
 let strikes = 0;
+const MAX_STRIKES = 3;
+let gameState = 'playing'; // 'playing' ou 'gameover'
 
+// Encerra a partida: congela a lógica e mostra a tela de Game Over
+function gameOver() {
+  gameState = 'gameover';
+  document.getElementById('finalScore').textContent = 'Pontuação final: ' + score;
+  document.getElementById('gameOverScreen').classList.remove('hidden');
+}
 // Escreve os números atuais nos elementos do HUD (os spans do index.html)
 function updateHud() {
   document.getElementById('score').textContent = 'Pontuação: ' + score;
@@ -120,6 +139,22 @@ function drawMound() {
   const destY = zombie.y + (zombie.frameHeight * zombie.scale) - destHeight * 0.3;
 
   ctx.drawImage(mound, destX, destY, destWidth, destHeight);
+} 
+
+     // teste
+
+   if (gameState === 'playing') {
+  zombie.update(deltaTime);
+  player.update(deltaTime);
+  ball.update(deltaTime, canvas.height);
+
+  // colisão: o bloco do `if (player.isHitting() && ...)` inteiro entra aqui
+  if (player.isHitting() && ball.state === 'moving' &&
+      overlaps(player.getBatHitbox(), ball.getHitbox())) {
+    ball.hit();
+    score += 50;
+    updateHud();
+  }
 }
 
 
