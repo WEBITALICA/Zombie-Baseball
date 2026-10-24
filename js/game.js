@@ -31,8 +31,17 @@ window.addEventListener('keydown', function(event) {
    if (event.code === 'KeyH') {
      showHitboxes = !showHitboxes;
    }
-  });
+if (event.code === 'KeyR') {
+  resetGame();
+}
 
+if (event.code === 'Escape') {
+  togglePause();
+}
+
+
+  });
+     
 // Quando o zumbi soltar a bola, lança ela a partir da posição dele//
   // Quando o zumbi soltar a bola, lança ela a partir da posição dele
 
@@ -81,6 +90,41 @@ function gameOver() {
   document.getElementById('finalScore').textContent = 'Pontuação final: ' + score;
   document.getElementById('gameOverScreen').classList.remove('hidden');
 }
+// Reinicia a partida: zera o placar e devolve todo mundo ao estado inicial
+function resetGame() {
+  score = 0;
+  strikes = 0;
+  gameState = 'playing';
+
+  ball.reset();
+  zombie.changeAnimation('idle');
+  player.changeAnimation('idle');
+
+  updateHud();
+  document.getElementById('gameOverScreen').classList.add('hidden');
+  document.getElementById('pauseScreen').classList.add('hidden');
+
+  // Tira o foco do botão clicado, pra o Espaço não "apertar" ele de novo
+  document.activeElement.blur();
+}
+
+// Pausa ou retoma. Não faz nada se a partida já acabou.
+function togglePause() {
+  if (gameState === 'playing') {
+    gameState = 'paused';
+    document.getElementById('pauseScreen').classList.remove('hidden');
+  } else if (gameState === 'paused') {
+    gameState = 'playing';
+    document.getElementById('pauseScreen').classList.add('hidden');
+  }
+}
+
+// Botões da página: passamos a função, sem parênteses
+document.getElementById('restartBtn').addEventListener('click', resetGame);
+document.getElementById('restartFromGameOver').addEventListener('click', resetGame);
+
+
+
 // Escreve os números atuais nos elementos do HUD (os spans do index.html)
 function updateHud() {
   document.getElementById('score').textContent = 'Pontuação: ' + score;
@@ -141,7 +185,7 @@ function drawMound() {
   ctx.drawImage(mound, destX, destY, destWidth, destHeight);
 } 
 
-     // teste
+    
 
    if (gameState === 'playing') {
   zombie.update(deltaTime);

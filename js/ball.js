@@ -83,7 +83,12 @@ hit() {
   this.vx = (Math.random() * 2 - 1) * 150;
   this.vy = -this.speed * 1.6;
 }
-
+ // Volta a bola pro estado inicial (usado ao reiniciar a partida)
+reset() {
+  this.state = 'waiting';
+  this.vx = 0;
+  this.vy = 0;
+}
   draw(ctx) {
     // Só desenha enquanto está voando
     if (this.state !=='moving'&& this.state !=='hit') return;
