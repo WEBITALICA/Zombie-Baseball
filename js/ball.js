@@ -76,13 +76,21 @@ getHitbox() {
   };
 } 
 
- // Rebatida: a bola volta pra cima, indo um pouco pra esquerda ou direita
-hit() {
+// Rebatida: a bola volta pra cima. Quanto melhor o acerto, mais forte ela sobe.
+hit(quality) {
   if (this.state !== 'moving') return; // guarda: só rebate uma vez
   this.state = 'hit';
+
+  const power = { normal: 0.9, perfect: 1.3, homerun: 2.0 };
+
   this.vx = (Math.random() * 2 - 1) * 150;
-  this.vy = -this.speed * 1.6;
-}
+  this.vy = -this.speed * power[quality];
+} 
+ 
+
+
+
+
  // Volta a bola pro estado inicial (usado ao reiniciar a partida)
 reset() {
   this.state = 'waiting';

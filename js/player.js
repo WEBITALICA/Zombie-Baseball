@@ -37,7 +37,7 @@ class Player {
 
       // Quanto tempo (ms) cada frame dura, por animação.
 // O idle é calmo; os swings são rápidos pra dar sensação de golpe.
-this.frameDurations = { idle: 150, swing1: 120, swing2: 150, swingFinal: 200 };
+this.frameDurations = { idle: 150, swing1: 60, swing2: 150, swingFinal: 200 };
 
 // Qual animação vem depois de qual
 this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swingFinal: 'idle' };
@@ -46,8 +46,12 @@ this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swi
 this.loops = { idle: true, swing1: false, swing2: false, swingFinal: false }; 
 // Zona onde o taco acerta a bola, relativa ao canto do sprite do jogador.
 // Valores de ajuste fino: mexa aqui até a caixa ficar onde você quer.
-this.batBox = { offsetX: -8, offsetY: -8, width: 80, height: 48 };
+this.batBox = { offsetX: -8, offsetY: 8, width: 80, height: 48 };
       this.frameTimer= 0; // acumulador de tempo desde a última troca
+      
+     // Janela do home run: nos primeiros ms do frame de impacto (em milissegundos).
+// Quanto maior, mais fácil o home run.
+this.homeRunWindow = 60;
 
     // Objeto que vai guardar as imagens já carregadas, indexadas por nome.
     // Pensa nisso como um Map/Dictionary: { idle: Image, swing1: Image, ... }
@@ -112,6 +116,18 @@ swing() {
  // O taco só "vale" enquanto o golpe está na fase swing2
 isHitting() {
   return this.currentAnimation === 'swing2';
+} 
+
+  // Classifica o acerto pelo momento do golpe: 'normal', 'perfect' ou 'homerun'.
+// Só faz sentido ser chamado durante o swing2.
+getHitQuality() {
+  // Frames 0 e 1 do swing2: o taco ainda está chegando
+  if (this.currentFrame < 2) return 'normal';
+
+  // Frame 2 (pose de impacto): os primeiros ms são o ponto doce
+  if (this.frameTimer < this.homeRunWindow) return 'homerun';
+
+  return 'perfect';
 }
 
 // Retângulo de colisão do taco, em coordenadas do canvas

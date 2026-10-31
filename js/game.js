@@ -54,7 +54,10 @@ ball.onMiss = function() {
   updateHud(); 
 
    if (strikes >= MAX_STRIKES) { 
-        gameOver();
+        gameOver(); 
+
+     
+       
        }
 };
 
@@ -81,7 +84,8 @@ function drawHitbox(box, color) {
 // Placar
 let score = 0;
 let strikes = 0;
-const MAX_STRIKES = 3;
+const MAX_STRIKES = 3; 
+const POINTS = { normal: 50, perfect: 100, homerun: 300 };
 let gameState = 'playing'; // 'playing' ou 'gameover'
 
 // Encerra a partida: congela a lógica e mostra a tela de Game Over
@@ -192,16 +196,19 @@ function drawMound() {
   player.update(deltaTime);
   ball.update(deltaTime, canvas.height);
 
-  // colisão: o bloco do `if (player.isHitting() && ...)` inteiro entra aqui
-  if (player.isHitting() && ball.state === 'moving' &&
-      overlaps(player.getBatHitbox(), ball.getHitbox())) {
-    ball.hit();
-    score += 50;
-    updateHud();
-  }
+
+if (player.isHitting() && ball.state === 'moving' &&
+    overlaps(player.getBatHitbox(), ball.getHitbox())) {
+  const quality = player.getHitQuality();
+  ball.hit(quality);
+  score += POINTS[quality];
+  updateHud();
+
+  // TEMPORÁRIO: ajuda a afinar as janelas de tempo. Apague depois dos testes.
+  console.log(quality, '| frame', player.currentFrame, '| timer', Math.round(player.frameTimer), 'ms');
 }
 
-
+   }
 
 // Desenha uma imagem repetida horizontalmente até cobrir o canvas inteiro,
 // sem distorcer (mesmo princípio de escala uniforme da função acima).

@@ -68,10 +68,9 @@ Zombie-Baseball/
 - [ ] Polimento final
 - [x] animações sendo executadas com bugs 
 - [x]    bugs colisões técnicas 
-- [ ] Game Over em strikes,com a tela de game over do html  
-- [ ] Teclas R (reiniciar) e ESC (pausar)   
-- [ ] classificação do acerto (perfeito,normal,home run) 
-- [ ] dificuldade crescente(bola mais rápida a cada rodada) 
+- [x] Game Over em strikes,com a tela de game over do html  
+- [x] Teclas R (reiniciar) e ESC (pausar)   
+- [ ] **Bug**: a bola some antes de chegar no jogador e a pontuação sobe (hipóteses já testadas: erro do POINTS, draw do estado hit, power do acerto normal)
 - [ ] Recorde,sons,efeitos,polimento   
 - [ ] Limpeza;mover as funções de cenário pra fora do gameLoop
 - [ ] teste unitário de código final
