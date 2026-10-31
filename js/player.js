@@ -37,7 +37,7 @@ class Player {
 
       // Quanto tempo (ms) cada frame dura, por animação.
 // O idle é calmo; os swings são rápidos pra dar sensação de golpe.
-this.frameDurations = { idle: 150, swing1: 60, swing2: 150, swingFinal: 200 };
+this.frameDurations = { idle: 150, swing1: 80, swing2: 150, swingFinal: 200 };
 
 // Qual animação vem depois de qual
 this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swingFinal: 'idle' };

@@ -83,7 +83,7 @@ function drawHitbox(box, color) {
 
 // Placar
 let score = 0;
-let strikes = 0;
+let strikes = 0; 
 const MAX_STRIKES = 3; 
 const POINTS = { normal: 50, perfect: 100, homerun: 300 };
 let gameState = 'playing'; // 'playing' ou 'gameover'
@@ -205,7 +205,7 @@ if (player.isHitting() && ball.state === 'moving' &&
   updateHud();
 
   // TEMPORÁRIO: ajuda a afinar as janelas de tempo. Apague depois dos testes.
-  console.log(quality, '| frame', player.currentFrame, '| timer', Math.round(player.frameTimer), 'ms');
+console.log(quality, '| bola y =', Math.round(ball.y), '| caixa do taco y =', Math.round(player.getBatHitbox().y));
 }
 
    }
@@ -240,7 +240,10 @@ if (player.isHitting() && ball.state === 'moving' &&
   ball.hit();
   score += 50;
   updateHud();
-}
+} 
+
+
+
   // ...e então desenha (zumbi mais ao fundo, jogador mais à frente)
   zombie.draw(ctx);
   player.draw(ctx);
