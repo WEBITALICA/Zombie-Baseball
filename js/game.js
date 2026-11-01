@@ -229,18 +229,7 @@ function drawBackgroundLayerTiled(img, destY, destHeight) {
 } 
 
 
-  // Atualiza o estado de animação de cada personagem...
-  zombie.update(deltaTime);
-  player.update(deltaTime);
-  ball.update(deltaTime, canvas.height); 
-   
-  // Colisão: taco ativo + bola voando + caixas se tocando = rebatida
-if (player.isHitting() && ball.state === 'moving' &&
-    overlaps(player.getBatHitbox(), ball.getHitbox())) {
-  ball.hit();
-  score += 50;
-  updateHud();
-} 
+
 
 
 

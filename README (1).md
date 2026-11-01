@@ -70,7 +70,9 @@ Zombie-Baseball/
 - [x]    bugs colisões técnicas 
 - [x] Game Over em strikes,com a tela de game over do html  
 - [x] Teclas R (reiniciar) e ESC (pausar)   
-- [ ] **Bug**: a bola some antes de chegar no jogador e a pontuação sobe (hipóteses já testadas: erro do POINTS, draw do estado hit, power do acerto normal)
+- [ ] **Bug**: a bola some antes de chegar no jogador (às vezes sem pontuar, às vezes pontuando)
+  - Já descartado: POINTS não definido, draw do estado hit, batBox alto demais (a colisão dispara em y ≈ 374, coerente), lançamento sobreposto (a trava nunca imprimiu a mensagem)
+  - Próximo: ler game.js, player.js, zombie.js e ball.js juntos e testar uma variável por vez
 - [ ] Recorde,sons,efeitos,polimento   
 - [ ] Limpeza;mover as funções de cenário pra fora do gameLoop
 - [ ] teste unitário de código final
