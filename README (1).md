@@ -56,24 +56,38 @@ Zombie-Baseball/
 - [x] **Ajuste de posição**: mover o jogador mais para trás no campo (área marrom escura), aguardando referência visual 
 - [x] zumbi trazer mais para frente pois está dentro da arquibancada 
 - [x] Movimento do zumbi (animação já existe; falta lógica de acionamento/gatilho) 
-- [ ] **Arte pendente**: gramado para substituir o fundo preto do canvas (depois da mecânica funcionando)
+- [x] **Arte pendente**:gramado para substituir o fundo preto do canvas (depois da mecânica funcionando) 
+- [ ] gramado implementar no cenário
 - [x] Movimento da bola
 - [x] Sprite da bola
 - [x] Tacada
 - [x] Colisão
-- [ ] Pontuação
-- [ ] Game Over
+- [x] Pontuação
+- [x] Game Over
 - [ ] Sons
 - [ ] Efeitos
-- [ ] Polimento final
 - [x] animações sendo executadas com bugs 
 - [x]    bugs colisões técnicas 
 - [x] Game Over em strikes,com a tela de game over do html  
 - [x] Teclas R (reiniciar) e ESC (pausar)   
-- [ ] **Bug**: a bola some antes de chegar no jogador (às vezes sem pontuar, às vezes pontuando)
+- [x] **Bug**: a bola some antes de chegar no jogador (às vezes sem pontuar, às vezes pontuando)
   - Já descartado: POINTS não definido, draw do estado hit, batBox alto demais (a colisão dispara em y ≈ 374, coerente), lançamento sobreposto (a trava nunca imprimiu a mensagem)
   - Próximo: ler game.js, player.js, zombie.js e ball.js juntos e testar uma variável por vez
 - [ ] Recorde,sons,efeitos,polimento   
-- [ ] Limpeza;mover as funções de cenário pra fora do gameLoop
-- [ ] teste unitário de código final
-- [ ] análise de desenvolvimento e testes finais 
+- [x] Limpeza;mover as funções de cenário pra fora do gameLoop
+- [ ] teste unitário de código 
+- [ ] análise de desenvolvimento e testes finais (FECHAR BETA) 
+
+
+ ### Balanceamento de jogabilidade (a fazer, testar com jogadores)
+| O que | Onde | Valor atual |
+|---|---|---|
+| Velocidade da bola | ball.js, `this.speed` | 400 |
+| Força da rebatida | ball.js, `power` no `hit()` | normal 0.9 / perfeito 1.3 / home run 2.0 |
+| Pausa entre arremessos | zombie.js, `durations.idle` | 2000 |
+| Aviso do zumbi | zombie.js, `durations.ready` | 700 |
+| Velocidade do golpe | player.js, `frameDurations` | swing1 80 / swing2 150 / swingFinal 200 |
+| Tamanho da zona do taco | player.js, `batBox` | 80 x 48 |
+| Janela do home run | player.js, `homeRunWindow` | 60 ms |
+| Pontos | game.js, `POINTS` | 50 / 100 / 300 |
+| Strikes permitidos | game.js, `MAX_STRIKES` | 3 |

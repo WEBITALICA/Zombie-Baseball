@@ -21,7 +21,7 @@ class Ball {
     this.scale = 2;
 
     // Velocidade em pixels por SEGUNDO (não por frame)
-    this.speed = 250;
+    this.speed = 400;
 
     // Fase atual da bola
     this.state = 'waiting';
