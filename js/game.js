@@ -30,6 +30,9 @@ backgroundField.src = 'assets/sprites/background_taleset.png';
 const mound = new Image();
 mound.src = 'assets/sprites/mound TT.png';
 
+// Gramado: tile de 32x32 que se repete e substitui o fundo preto do canvas
+const grassTile = new Image();
+grassTile.src = 'assets/sprites/grass_tile.png';
 
 // ----------------------------------------------------------
 // 3) ESTADO DA PARTIDA
@@ -91,8 +94,36 @@ function drawMound() {
   ctx.drawImage(mound, destX, destY, destWidth, destHeight);
 }
 
+// Gramado: repete o tile (32x32 na arte, x4 na tela = 128x128, mesma
+// escala dos personagens) cobrindo o canvas inteiro. Fica atrás de tudo.
+function drawGrass() {
+  if (!grassTile.complete || grassTile.naturalWidth === 0) return;
+
+  const tileSize = grassTile.naturalWidth * 4;
+
+  for (let y = 0; y < canvas.height; y += tileSize) {
+    for (let x = 0; x < canvas.width; x += tileSize) {
+      ctx.drawImage(grassTile, x, y, tileSize, tileSize);
+    }
+  }
+}
+// Gramado: repete o tile (32x32 na arte, x4 na tela = 128x128, mesma
+// escala dos personagens) cobrindo o canvas inteiro. Fica atrás de tudo.
+function drawGrass() {
+  if (!grassTile.complete || grassTile.naturalWidth === 0) return;
+
+  const tileSize = grassTile.naturalWidth * 4;
+
+  for (let y = 0; y < canvas.height; y += tileSize) {
+    for (let x = 0; x < canvas.width; x += tileSize) {
+      ctx.drawImage(grassTile, x, y, tileSize, tileSize);
+    }
+  }
+}
+
 // Junta todas as camadas do cenário, de trás pra frente.
 function drawScenery() {
+  drawGrass();
   drawBackgroundLayerTiled(backgroundStands, 0, 220);
   drawBackgroundLayer(backgroundField, 220, canvas.height - 220);
   drawMound();

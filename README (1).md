@@ -57,7 +57,7 @@ Zombie-Baseball/
 - [x] zumbi trazer mais para frente pois está dentro da arquibancada 
 - [x] Movimento do zumbi (animação já existe; falta lógica de acionamento/gatilho) 
 - [x] **Arte pendente**:gramado para substituir o fundo preto do canvas (depois da mecânica funcionando) 
-- [ ] gramado implementar no cenário
+- [x] gramado implementar no cenário
 - [x] Movimento da bola
 - [x] Sprite da bola
 - [x] Tacada
