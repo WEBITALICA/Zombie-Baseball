@@ -63,7 +63,8 @@ Zombie-Baseball/
 - [x] Tacada
 - [x] Colisão
 - [x] Pontuação
-- [x] Game Over
+- [x] Game Over 
+- [x] **Ajuste de cenário**: falha na arquibancada, percebida depois de colocar o gramado
 - [ ] Sons
 - [ ] Efeitos
 - [x] animações sendo executadas com bugs 

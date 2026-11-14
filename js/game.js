@@ -124,7 +124,7 @@ function drawGrass() {
 // Junta todas as camadas do cenário, de trás pra frente.
 function drawScenery() {
   drawGrass();
-  drawBackgroundLayerTiled(backgroundStands, 0, 220);
+  drawBackgroundLayer(backgroundStands, 0, 220);
   drawBackgroundLayer(backgroundField, 220, canvas.height - 220);
   drawMound();
 }
