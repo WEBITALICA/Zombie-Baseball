@@ -44,6 +44,17 @@ const MAX_STRIKES = 3;
 const POINTS = { normal: 50, perfect: 100, homerun: 300 };
 let gameState = 'playing'; // 'playing' | 'paused' | 'gameover'
 
+// Velocidade: a cada HITS_PER_LEVEL rebatidas o jogo acelera.
+// Os valores base vêm dos próprios objetos (ball.js e zombie.js).
+const BASE_BALL_SPEED = ball.speed;           // 400
+const BASE_IDLE_PAUSE = zombie.durations.idle; // 2000
+const MIN_IDLE_PAUSE = 900;                    // a pausa nunca fica menor que isso
+const HITS_PER_LEVEL = 2;   // rebatidas para subir de nível
+const SPEED_STEP = 0.1;     // quanto sobe a cada nível
+const MAX_SPEED = 2.5;      // teto de velocidade
+let speedLevel = 1;
+let hits = 0;               // rebatidas na partida atual
+
 let lastTime = 0;          // timestamp do frame anterior
 let showHitboxes = false;  // modo depuração (tecla H)
 
@@ -178,10 +189,18 @@ function updateHud() {
   const scoreEl = document.getElementById('score');
   const strikesEl = document.getElementById('strikes');
   const highScoreEl = document.getElementById('highScore');
+  const speedEl = document.getElementById('speed');
 
   if (scoreEl) scoreEl.textContent = 'Pontuação: ' + score;
   if (strikesEl) strikesEl.textContent = 'Strikes: ' + strikes;
   if (highScoreEl) highScoreEl.textContent = 'Recorde: ' + highScore;
+  if (speedEl) speedEl.textContent = 'Velocidade: ' + speedLevel.toFixed(1) + 'x';
+}
+
+// Aplica o nível de velocidade atual na bola e no zumbi
+function applySpeed() {
+  ball.speed = BASE_BALL_SPEED * speedLevel;
+  zombie.durations.idle = Math.max(BASE_IDLE_PAUSE / speedLevel, MIN_IDLE_PAUSE);
 }
 
 // Encerra a partida: congela a lógica e mostra a tela de Game Over
@@ -200,6 +219,9 @@ function resetGame() {
   score = 0;
   strikes = 0;
   newRecord = false;
+  hits = 0;
+  speedLevel = 1;
+  applySpeed();
   gameState = 'playing';
 
   ball.reset();
@@ -293,6 +315,13 @@ function update(deltaTime) {
       highScore = score;
       newRecord = true;
       saveHighScore();
+    }
+
+    // Rebatidas contam pra subir a velocidade
+    hits++;
+    if (hits % HITS_PER_LEVEL === 0 && speedLevel < MAX_SPEED) {
+      speedLevel = Math.min(speedLevel + SPEED_STEP, MAX_SPEED);
+      applySpeed();
     }
 
     updateHud();
