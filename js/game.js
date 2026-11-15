@@ -19,7 +19,7 @@ const ball = new Ball();
 
 // ----------------------------------------------------------
 // 2) IMAGENS DO CENÁRIO
-// Arquibancada (topo), campo (parte de baixo) e monte do zumbi
+// Arquibancada (topo), campo (parte de baixo), monte e gramado
 // ----------------------------------------------------------
 const backgroundStands = new Image();
 backgroundStands.src = 'assets/sprites/background_stands.png';
@@ -34,6 +34,7 @@ mound.src = 'assets/sprites/mound TT.png';
 const grassTile = new Image();
 grassTile.src = 'assets/sprites/grass_tile.png';
 
+
 // ----------------------------------------------------------
 // 3) ESTADO DA PARTIDA
 // ----------------------------------------------------------
@@ -45,6 +46,27 @@ let gameState = 'playing'; // 'playing' | 'paused' | 'gameover'
 
 let lastTime = 0;          // timestamp do frame anterior
 let showHitboxes = false;  // modo depuração (tecla H)
+
+// Recorde: guardado no navegador (localStorage). O try/catch evita erro
+// se o navegador bloquear o armazenamento (ex.: modo anônimo).
+const HIGH_SCORE_KEY = 'zombieBaseball.highScore';
+let newRecord = false; // true se a partida atual bateu o recorde
+
+function loadHighScore() {
+  try {
+    return parseInt(localStorage.getItem(HIGH_SCORE_KEY)) || 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function saveHighScore() {
+  try {
+    localStorage.setItem(HIGH_SCORE_KEY, highScore);
+  } catch (e) {}
+}
+
+let highScore = loadHighScore();
 
 
 // ----------------------------------------------------------
@@ -64,6 +86,7 @@ function drawBackgroundLayer(img, destY, destHeight) {
 }
 
 // Mesmo princípio, mas repetindo a imagem na horizontal até cobrir o canvas.
+// (Sem uso no momento: guardada caso precise de outra camada repetida.)
 function drawBackgroundLayerTiled(img, destY, destHeight) {
   if (!img.complete || img.naturalWidth === 0) return;
 
@@ -94,19 +117,6 @@ function drawMound() {
   ctx.drawImage(mound, destX, destY, destWidth, destHeight);
 }
 
-// Gramado: repete o tile (32x32 na arte, x4 na tela = 128x128, mesma
-// escala dos personagens) cobrindo o canvas inteiro. Fica atrás de tudo.
-function drawGrass() {
-  if (!grassTile.complete || grassTile.naturalWidth === 0) return;
-
-  const tileSize = grassTile.naturalWidth * 4;
-
-  for (let y = 0; y < canvas.height; y += tileSize) {
-    for (let x = 0; x < canvas.width; x += tileSize) {
-      ctx.drawImage(grassTile, x, y, tileSize, tileSize);
-    }
-  }
-}
 // Gramado: repete o tile (32x32 na arte, x4 na tela = 128x128, mesma
 // escala dos personagens) cobrindo o canvas inteiro. Fica atrás de tudo.
 function drawGrass() {
@@ -162,16 +172,26 @@ function overlaps(a, b) {
          a.y + a.height > b.y;
 }
 
-// Escreve os números atuais nos spans do HUD
+// Escreve os números atuais nos elementos do HUD.
+// O "if" em cada um evita erro caso algum id não exista no HTML.
 function updateHud() {
-  document.getElementById('score').textContent = 'Pontuação: ' + score;
-  document.getElementById('strikes').textContent = 'Strikes: ' + strikes;
+  const scoreEl = document.getElementById('score');
+  const strikesEl = document.getElementById('strikes');
+  const highScoreEl = document.getElementById('highScore');
+
+  if (scoreEl) scoreEl.textContent = 'Pontuação: ' + score;
+  if (strikesEl) strikesEl.textContent = 'Strikes: ' + strikes;
+  if (highScoreEl) highScoreEl.textContent = 'Recorde: ' + highScore;
 }
 
 // Encerra a partida: congela a lógica e mostra a tela de Game Over
 function gameOver() {
   gameState = 'gameover';
-  document.getElementById('finalScore').textContent = 'Pontuação final: ' + score;
+
+  let text = 'Pontuação final: ' + score;
+  if (newRecord) text += ' - Novo recorde!';
+
+  document.getElementById('finalScore').textContent = text;
   document.getElementById('gameOverScreen').classList.remove('hidden');
 }
 
@@ -179,6 +199,7 @@ function gameOver() {
 function resetGame() {
   score = 0;
   strikes = 0;
+  newRecord = false;
   gameState = 'playing';
 
   ball.reset();
@@ -266,6 +287,14 @@ function update(deltaTime) {
     const quality = player.getHitQuality();
     ball.hit(quality);
     score += POINTS[quality];
+
+    // Bateu o recorde? Guarda no navegador
+    if (score > highScore) {
+      highScore = score;
+      newRecord = true;
+      saveHighScore();
+    }
+
     updateHud();
 
     // TEMPORÁRIO: ajuda a afinar as janelas de tempo. Apague depois dos testes.
@@ -297,5 +326,6 @@ function gameLoop(timestamp) {
   requestAnimationFrame(gameLoop);
 }
 
-// Largada: via requestAnimationFrame, o navegador já entrega um timestamp válido
+// Largada: mostra o recorde salvo no HUD e inicia o loop
+updateHud();
 requestAnimationFrame(gameLoop);
