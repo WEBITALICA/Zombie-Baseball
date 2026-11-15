@@ -269,7 +269,8 @@ ball.onMiss = function () {
 
 window.addEventListener('keydown', function (event) {
   if (event.code === 'Space') {
-    event.preventDefault(); // impede a página de rolar / apertar o botão focado
+    event.preventDefault(); 
+     if (event.repeat) return;
     if (gameState === 'playing') {
       player.swing();
     }

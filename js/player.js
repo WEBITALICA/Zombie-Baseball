@@ -37,7 +37,7 @@ class Player {
 
       // Quanto tempo (ms) cada frame dura, por animação.
 // O idle é calmo; os swings são rápidos pra dar sensação de golpe.
-this.frameDurations = { idle: 150, swing1: 80, swing2: 150, swingFinal: 200 };
+this.frameDurations = { idle: 150, swing1: 80, swing2: 60, swingFinal: 200 };
 
 // Qual animação vem depois de qual
 this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swingFinal: 'idle' };
@@ -46,12 +46,12 @@ this.nextAnimation = { idle: 'idle', swing1: 'swing2', swing2: 'swingFinal', swi
 this.loops = { idle: true, swing1: false, swing2: false, swingFinal: false }; 
 // Zona onde o taco acerta a bola, relativa ao canto do sprite do jogador.
 // Valores de ajuste fino: mexa aqui até a caixa ficar onde você quer.
-this.batBox = { offsetX: -8, offsetY: 8, width: 80, height: 48 };
+this.batBox = { offsetX: -8, offsetY: 8, width: 80, height: 28 };
       this.frameTimer= 0; // acumulador de tempo desde a última troca
       
      // Janela do home run: nos primeiros ms do frame de impacto (em milissegundos).
 // Quanto maior, mais fácil o home run.
-this.homeRunWindow = 60;
+this.homeRunWindow = 30;
 
     // Objeto que vai guardar as imagens já carregadas, indexadas por nome.
     // Pensa nisso como um Map/Dictionary: { idle: Image, swing1: Image, ... }
