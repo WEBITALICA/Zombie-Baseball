@@ -206,7 +206,8 @@ function applySpeed() {
 // Encerra a partida: congela a lógica e mostra a tela de Game Over
 function gameOver() {
   gameState = 'gameover';
-
+   Sound.stopMusic();
+  Sound.playGameOver();
   let text = 'Pontuação final: ' + score;
   if (newRecord) text += ' - Novo recorde!';
 
@@ -223,7 +224,8 @@ function resetGame() {
   speedLevel = 1;
   applySpeed();
   gameState = 'playing';
-
+  Sound.stopMusic();    
+  Sound.startMusic();
   ball.reset();
   zombie.changeAnimation('idle');
   player.changeAnimation('idle');
@@ -238,11 +240,14 @@ function resetGame() {
 
 // Pausa ou retoma. Não faz nada se a partida já acabou.
 function togglePause() {
-  if (gameState === 'playing') {
+  if (gameState === 'playing') { 
+    gameState = 'paused';
+    Sound.pauseMusic();
     gameState = 'paused';
     document.getElementById('pauseScreen').classList.remove('hidden');
   } else if (gameState === 'paused') {
-    gameState = 'playing';
+    gameState = 'playing'; 
+    Sound.startMusic();
     document.getElementById('pauseScreen').classList.add('hidden');
   }
 }
@@ -271,10 +276,12 @@ window.addEventListener('keydown', function (event) {
   if (event.code === 'Space') {
     event.preventDefault(); 
      if (event.repeat) return;
-    if (gameState === 'playing') {
+    if (gameState === 'playing') { 
+ Sound.startMusic();   // ← linha nova (se já está tocando, não faz nada)
       player.swing();
+      player.swing(); // repetida
     }
-  }
+  } 
 
   if (event.code === 'KeyH') {
     showHitboxes = !showHitboxes;
@@ -308,7 +315,8 @@ function update(deltaTime) {
   if (player.isHitting() && ball.state === 'moving' &&
       overlaps(player.getBatHitbox(), ball.getHitbox())) {
     const quality = player.getHitQuality();
-    ball.hit(quality);
+    ball.hit(quality); 
+    Sound.playHit();
     score += POINTS[quality];
 
     // Bateu o recorde? Guarda no navegador
