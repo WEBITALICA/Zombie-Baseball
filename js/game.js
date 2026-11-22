@@ -58,6 +58,17 @@ let hits = 0;               // rebatidas na partida atual
 let lastTime = 0;          // timestamp do frame anterior
 let showHitboxes = false;  // modo depuração (tecla H)
 
+// Tremor de tela (efeito do home run)
+let shakeTime = 0;           // quanto tempo (ms) ainda falta de tremor
+const SHAKE_DURATION = 300;  // duração total do tremor
+const SHAKE_STRENGTH = 6;    // deslocamento máximo, em pixels 
+ 
+// Flash vermelho (efeito do strike)
+let flashTime = 0;           // tempo (ms) que ainda falta de flash
+const FLASH_DURATION = 250;  // duração total do flash
+const FLASH_MAX_ALPHA = 0.35; // opacidade máxima (0 = invisível, 1 = vermelho total)
+
+
 // Recorde: guardado no navegador (localStorage). O try/catch evita erro
 // se o navegador bloquear o armazenamento (ex.: modo anônimo).
 const HIGH_SCORE_KEY = 'zombieBaseball.highScore';
@@ -218,7 +229,9 @@ function gameOver() {
 // Reinicia a partida: zera o placar e devolve todo mundo ao estado inicial
 function resetGame() {
   score = 0;
-  strikes = 0;
+  strikes = 0; 
+   shakeTime = 0; 
+   flashTime = 0;
   newRecord = false;
   hits = 0;
   speedLevel = 1;
@@ -264,8 +277,10 @@ zombie.onThrow = function () {
 
 // Bola passou direto: conta um strike
 ball.onMiss = function () {
-  strikes++;
-  updateHud();
+     strikes++; 
+     flashTime = FLASH_DURATION;   // ← linha nova
+     updateHud(); 
+
 
   if (strikes >= MAX_STRIKES) {
     gameOver();
@@ -316,7 +331,8 @@ function update(deltaTime) {
       overlaps(player.getBatHitbox(), ball.getHitbox())) {
     const quality = player.getHitQuality();
     ball.hit(quality); 
-    Sound.playHit();
+    Sound.playHit(); 
+    if (quality === 'homerun') shakeTime = SHAKE_DURATION;   // ← linha nova
     score += POINTS[quality];
 
     // Bateu o recorde? Guarda no navegador
@@ -340,9 +356,18 @@ function update(deltaTime) {
   }
 }
 
-// Desenho: sempre roda (inclusive pausado/game over), de trás pra frente
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();   // guarda a posição normal do "pincel"
+
+  if (shakeTime > 0) {
+    // A força diminui conforme o tempo acaba: o tremor "morre" suavemente
+    const force = SHAKE_STRENGTH * (shakeTime / SHAKE_DURATION);
+    const offsetX = Math.round((Math.random() * 2 - 1) * force);
+    const offsetY = Math.round((Math.random() * 2 - 1) * force);
+    ctx.translate(offsetX, offsetY);   // desloca TUDO que for desenhado depois
+  }
 
   drawScenery();
 
@@ -351,13 +376,22 @@ function draw() {
   ball.draw(ctx);
 
   if (showHitboxes) drawHitboxes();
-}
 
+  ctx.restore();   // devolve o pincel ao normal
+
+  // Flash vermelho por cima de tudo (fora do save/restore: não treme junto)
+  if (flashTime > 0) {
+    const alpha = FLASH_MAX_ALPHA * (flashTime / FLASH_DURATION);
+    ctx.fillStyle = 'rgba(200, 0, 0, ' + alpha + ')';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+}
 // timestamp = ms desde que a página carregou (entregue pelo requestAnimationFrame)
 function gameLoop(timestamp) {
   const deltaTime = timestamp - lastTime;
   lastTime = timestamp;
-
+     if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - deltaTime); 
+      if (flashTime > 0) flashTime = Math.max(0, flashTime - deltaTime);   // ← nova
   update(deltaTime);
   draw();
 

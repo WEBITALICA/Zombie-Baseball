@@ -18,6 +18,7 @@ const Sound = {
     s.volume = 0.8;
     s.play().catch(() => {});
   },
+    
 
   playGameOver() {
     this.gameover.volume = 0.7;

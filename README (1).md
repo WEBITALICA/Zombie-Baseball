@@ -72,10 +72,13 @@ Zombie-Baseball/
 - [x] **Bug**: a bola some antes de chegar no jogador (às vezes sem pontuar, às vezes pontuando)
   - Já descartado: POINTS não definido, draw do estado hit, batBox alto demais (a colisão dispara em y ≈ 374, coerente), lançamento sobreposto (a trava nunca imprimiu a mensagem)
   - Próximo: ler game.js, player.js, zombie.js e ball.js juntos e testar uma variável por vez
-- [ ]  sons, efeitos. 
+- [x] Sons (rebatida, música ambiente e game over)  
+- [ ] pontuação final, definir se alcançou bronze prata ou ouro (ouro zera o game!!)  
+- [ ] desenhar logo de bronze prata e ouro para aparecer a cada game over 
+- [ ] Efeitos 
 - [x] Limpeza;mover as funções de cenário pra fora do gameLoop
 - [ ] teste unitário de código 
-- [ ] análise de desenvolvimento e testes finais (FECHAR BETA) 
+- [ ] análise de desenvolvimento e testes finais (FECHAR BETA navegador) 
 - [x] Recorde (salvo com localStorage)
 - [x] Velocidade progressiva (sobe a cada 2 rebatidas, de 1x até 2.5x)
 - [x] Balanceamento da rebatida (swing2: 60 ms, batBox altura 28, homeRunWindow 30) 
