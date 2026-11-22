@@ -68,7 +68,14 @@ let flashTime = 0;           // tempo (ms) que ainda falta de flash
 const FLASH_DURATION = 250;  // duração total do flash
 const FLASH_MAX_ALPHA = 0.35; // opacidade máxima (0 = invisível, 1 = vermelho total)
 
-
+// Partículas (efeito da rebatida)
+let particles = [];                 // lista das partículas vivas
+const PARTICLE_GRAVITY = 700;       // quanto elas caem (px/s²)
+const PARTICLE_STYLE = {            // quantidade e cor por qualidade de rebatida
+  normal:  { count: 8,  color: '#ffffff' },
+  perfect: { count: 12, color: '#ffe14d' },
+  homerun: { count: 22, color: '#ff8a1f' }
+};
 // Recorde: guardado no navegador (localStorage). O try/catch evita erro
 // se o navegador bloquear o armazenamento (ex.: modo anônimo).
 const HIGH_SCORE_KEY = 'zombieBaseball.highScore';
@@ -213,6 +220,55 @@ function applySpeed() {
   ball.speed = BASE_BALL_SPEED * speedLevel;
   zombie.durations.idle = Math.max(BASE_IDLE_PAUSE / speedLevel, MIN_IDLE_PAUSE);
 }
+// Cria uma explosão de partículas no centro da bola
+function spawnParticles(quality) {
+  const box = ball.getHitbox();
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const style = PARTICLE_STYLE[quality];
+
+  for (let i = 0; i < style.count; i++) {
+    const angle = Math.random() * Math.PI * 2;      // direção aleatória (360°)
+    const speed = 80 + Math.random() * 180;         // velocidade entre 80 e 260 px/s
+    const life = 300 + Math.random() * 300;         // vive de 300 a 600 ms
+
+    particles.push({
+      x: cx,
+      y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: life,
+      maxLife: life,
+      size: Math.random() < 0.5 ? 4 : 8,
+      color: style.color
+    });
+  }
+}   // ← esta chave fecha a spawnParticles
+
+// Move cada partícula e remove as que já acabaram
+function updateParticles(deltaTime) {
+  const seconds = deltaTime / 1000;
+
+  for (const p of particles) {
+    p.vy += PARTICLE_GRAVITY * seconds;   // gravidade puxa pra baixo
+    p.x += p.vx * seconds;
+    p.y += p.vy * seconds;
+    p.life -= deltaTime;                  // a vida vai acabando
+  }
+
+  particles = particles.filter(p => p.life > 0);   // mantém só as vivas
+}
+
+function drawParticles() {
+  for (const p of particles) {
+    ctx.globalAlpha = p.life / p.maxLife;    // some aos poucos
+    ctx.fillStyle = p.color;
+    ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+  }
+  ctx.globalAlpha = 1;   // volta ao normal, senão o resto fica transparente
+}
+ 
+  
 
 // Encerra a partida: congela a lógica e mostra a tela de Game Over
 function gameOver() {
@@ -231,7 +287,8 @@ function resetGame() {
   score = 0;
   strikes = 0; 
    shakeTime = 0; 
-   flashTime = 0;
+   flashTime = 0; 
+   particles = [];
   newRecord = false;
   hits = 0;
   speedLevel = 1;
@@ -331,7 +388,8 @@ function update(deltaTime) {
       overlaps(player.getBatHitbox(), ball.getHitbox())) {
     const quality = player.getHitQuality();
     ball.hit(quality); 
-    Sound.playHit(); 
+    Sound.playHit();  
+    spawnParticles(quality); // <- nova
     if (quality === 'homerun') shakeTime = SHAKE_DURATION;   // ← linha nova
     score += POINTS[quality];
 
@@ -374,7 +432,7 @@ function draw() {
   zombie.draw(ctx);
   player.draw(ctx);
   ball.draw(ctx);
-
+  drawParticles(); // <- nova
   if (showHitboxes) drawHitboxes();
 
   ctx.restore();   // devolve o pincel ao normal
@@ -385,13 +443,15 @@ function draw() {
     ctx.fillStyle = 'rgba(200, 0, 0, ' + alpha + ')';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
-}
+} 
+ 
 // timestamp = ms desde que a página carregou (entregue pelo requestAnimationFrame)
 function gameLoop(timestamp) {
   const deltaTime = timestamp - lastTime;
   lastTime = timestamp;
      if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - deltaTime); 
-      if (flashTime > 0) flashTime = Math.max(0, flashTime - deltaTime);   // ← nova
+      if (flashTime > 0) flashTime = Math.max(0, flashTime - deltaTime);  
+          updateParticles(deltaTime); // nova
   update(deltaTime);
   draw();
 

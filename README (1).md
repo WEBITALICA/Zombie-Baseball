@@ -75,7 +75,7 @@ Zombie-Baseball/
 - [x] Sons (rebatida, música ambiente e game over)  
 - [ ] pontuação final, definir se alcançou bronze prata ou ouro (ouro zera o game!!)  
 - [ ] desenhar logo de bronze prata e ouro para aparecer a cada game over 
-- [ ] Efeitos 
+- [x] Efeitos (tremor no home run, flash vermelho no strike, partículas na rebatida) 
 - [x] Limpeza;mover as funções de cenário pra fora do gameLoop
 - [ ] teste unitário de código 
 - [ ] análise de desenvolvimento e testes finais (FECHAR BETA navegador) 
