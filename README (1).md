@@ -82,7 +82,7 @@ Zombie-Baseball/
 - [x] Recorde (salvo com localStorage)
 - [x] Velocidade progressiva (sobe a cada 2 rebatidas, de 1x até 2.5x)
 - [x] Balanceamento da rebatida (swing2: 60 ms, batBox altura 28, homeRunWindow 30) 
-
+- [x] Efeitos (tremor no home run, flash vermelho no strike, partículas na rebatida)
  ### Balanceamento de jogabilidade (a fazer, testar com jogadores)
 | O que | Onde | Valor atual |
 |---|---|---|
