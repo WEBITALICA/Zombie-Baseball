@@ -193,13 +193,7 @@ function drawHitboxes() {
 // 6) REGRAS DA PARTIDA
 // ----------------------------------------------------------
 
-// Teste AABB: true se os dois retângulos se sobrepõem
-function overlaps(a, b) {
-  return a.x < b.x + b.width &&
-         a.x + a.width > b.x &&
-         a.y < b.y + b.height &&
-         a.y + a.height > b.y;
-}
+
 
 // Escreve os números atuais nos elementos do HUD.
 // O "if" em cada um evita erro caso algum id não exista no HTML.

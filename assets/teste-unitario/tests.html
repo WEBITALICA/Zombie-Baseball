@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Zombie Baseball — Testes</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #14181c; color: #ddd; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 15px; margin: 22px 0 6px; color: #9ab; border-bottom: 1px solid #333; padding-bottom: 4px; }
+    #summary { font-size: 18px; padding: 10px 14px; border-radius: 6px; }
+    #summary.ok { background: #14361f; color: #6fe38f; }
+    #summary.fail { background: #3d1616; color: #ff8a8a; }
+    .test { padding: 3px 0; font-size: 14px; }
+    .test.ok { color: #6fe38f; }
+    .test.fail { color: #ff8a8a; }
+  </style>
+</head>
+<body>
+  <h1>Zombie Baseball — Testes unitários</h1>
+  <p id="summary">Rodando...</p>
+  <div id="results"></div>
+
+  <!-- Mostra erros na própria página (em vez de ficar "Rodando..." para sempre) -->
+  <script>
+    window.addEventListener('error', function (e) {
+      var s = document.getElementById('summary');
+      var onde = (e.target && e.target.src)
+        ? 'não carregou o arquivo ' + e.target.src
+        : e.message + ' (' + (e.filename || '').split('/').pop() + ':' + e.lineno + ')';
+      s.textContent = 'ERRO: ' + onde;
+      s.className = 'fail';
+    }, true);
+  </script>
+
+  <!-- Só carregamos o que NÃO mexe no HTML do jogo.
+       NÃO inclua o game.js aqui: ele liga o loop e procura o canvas. -->
+  <script src="../../js/utils.js"></script>
+  <script src="../../js/ball.js"></script>
+  <script src="../../js/player.js"></script>
+  <script src="../../js/zombie.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
