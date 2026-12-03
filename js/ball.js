@@ -78,7 +78,7 @@ getHitbox() {
 
 // Rebatida: a bola volta pra cima. Quanto melhor o acerto, mais forte ela sobe.
 hit(quality) {
-  // guarda: só rebate uma vez
+   if (this.state !== 'moving') return; 
   this.state = 'hit';
 
   const power = { normal: 0.9, perfect: 1.3, homerun: 2.0 };

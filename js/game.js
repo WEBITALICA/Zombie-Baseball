@@ -307,7 +307,6 @@ function togglePause() {
   if (gameState === 'playing') { 
     gameState = 'paused';
     Sound.pauseMusic();
-    gameState = 'paused';
     document.getElementById('pauseScreen').classList.remove('hidden');
   } else if (gameState === 'paused') {
     gameState = 'playing'; 
@@ -329,7 +328,7 @@ zombie.onThrow = function () {
 // Bola passou direto: conta um strike
 ball.onMiss = function () {
      strikes++; 
-     flashTime = FLASH_DURATION;   // ← linha nova
+     flashTime = FLASH_DURATION;   
      updateHud(); 
 
 
@@ -343,9 +342,9 @@ window.addEventListener('keydown', function (event) {
     event.preventDefault(); 
      if (event.repeat) return;
     if (gameState === 'playing') { 
- Sound.startMusic();   // ← linha nova (se já está tocando, não faz nada)
+ Sound.startMusic();   
       player.swing();
-      player.swing(); // repetida
+    
     }
   } 
 
@@ -403,8 +402,6 @@ function update(deltaTime) {
 
     updateHud();
 
-    // TEMPORÁRIO: ajuda a afinar as janelas de tempo. Apague depois dos testes.
-    console.log(quality, '| bola y =', Math.round(ball.y), '| caixa do taco y =', Math.round(player.getBatHitbox().y));
   }
 }
 
@@ -426,7 +423,7 @@ function draw() {
   zombie.draw(ctx);
   player.draw(ctx);
   ball.draw(ctx);
-  drawParticles(); // <- nova
+  drawParticles(); 
   if (showHitboxes) drawHitboxes();
 
   ctx.restore();   // devolve o pincel ao normal
@@ -441,11 +438,11 @@ function draw() {
  
 // timestamp = ms desde que a página carregou (entregue pelo requestAnimationFrame)
 function gameLoop(timestamp) {
-  const deltaTime = timestamp - lastTime;
+  const deltaTime = Math.min( timestamp - lastTime,50);
   lastTime = timestamp;
      if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - deltaTime); 
       if (flashTime > 0) flashTime = Math.max(0, flashTime - deltaTime);  
-          updateParticles(deltaTime); // nova
+          updateParticles(deltaTime); 
   update(deltaTime);
   draw();
 
