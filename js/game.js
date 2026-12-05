@@ -28,7 +28,7 @@ const backgroundField = new Image();
 backgroundField.src = 'assets/sprites/background_taleset.png';
 
 const mound = new Image();
-mound.src = 'assets/sprites/mound TT.png';
+mound.src = 'assets/sprites/mound_tt.png';
 
 // Gramado: tile de 32x32 que se repete e substitui o fundo preto do canvas
 const grassTile = new Image();
